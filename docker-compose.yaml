@@ -1,0 +1,59 @@
+services:
+  postgres:
+    container_name: carebora_db
+    image: postgres:17
+    volumes:
+      - carebora:/var/lib/postgresql/data
+    networks:
+      backend_network:
+        ipv4_address: 172.25.0.2
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: "carebora"
+      POSTGRES_PASSWORD: "carebora"
+      POSTGRES_DB: "carebora_db"
+      PGDATA: /var/lib/postgresql/data/carebora_db/
+  carebora:
+    container_name: carebora_api
+    build:
+      context: .
+      dockerfile: docker/dev.Dockerfile
+    volumes:
+      - type: bind
+        source: ./src/
+        target: /app/src/
+      - type: bind
+        source: ./package.json
+        target: /app/package.json
+      # - type: bind
+      #   source: ./prisma/
+      #   target: /app/prisma/
+      - type: bind
+        source: ./tsconfig.json
+        target: /app/tsconfig.json
+      # - type: bind
+      #   source: ~/.config/gcloud/application_default_credentials.json
+      #   target: /app/application_default_credentials.json
+    networks:
+      backend_network:
+        ipv4_address: 172.25.0.3
+    depends_on:
+      - postgres
+    ports:
+      - 3000:3000
+    environment:
+      PORT: 3000
+      NODE_ENV: 'local'
+      WORKSPACE: 'dev'
+      DATABASE_URL: 'postgresql://carebora:carebora@172.25.0.2:5432/lengaqu_db?connection_limit=1'
+      # GOOGLE_CLOUD_PROJECT_NUMBER: ''
+      # GOOGLE_APPLICATION_CREDENTIALS: '/app/application_default_credentials.json'
+volumes:
+  carebora:
+networks:
+  backend_network:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.25.0.0/16

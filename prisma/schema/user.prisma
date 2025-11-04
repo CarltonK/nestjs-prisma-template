@@ -1,0 +1,20 @@
+model User {
+  id              String     @id @default(uuid())
+  firebaseUid     String?    @unique
+  displayName     String
+  emailAddress    String?    @unique
+  phoneNumber     String?    @unique
+  role            Role?
+  profilePhotoUrl String?
+  locale          String     @default("en")
+  acceptedTosAt   DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+}
+
+enum Role {
+  FAMILYMEMBER
+  CAREGIVER
+  CLINICIAN
+  ADMIN
+}
