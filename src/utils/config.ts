@@ -5,9 +5,6 @@ export default () => ({
   NODE_ENV: process.env.NODE_ENV,
   WORKSPACE: process.env.WORKSPACE,
   DATABASE_URL: process.env.DATABASE_URL,
-  //   GOOGLE_CLOUD_PROJECT_NUMBER: parseInt(
-  //     process.env.GOOGLE_CLOUD_PROJECT_NUMBER,
-  //   )
 });
 
 export const validationSchema = Joi.object({
@@ -22,7 +19,4 @@ export const validationSchema = Joi.object({
 
   // Database
   DATABASE_URL: Joi.string().required(),
-
-  // Google
-  //   GOOGLE_CLOUD_PROJECT_NUMBER: Joi.number().required(),
 });

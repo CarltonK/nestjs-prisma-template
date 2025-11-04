@@ -1,8 +1,8 @@
 {
-  "name": "lengaqu-carebora-be",
+  "name": "nestjs-prisma-template",
   "version": "0.0.1",
-  "description": "Carebora Backend API",
-  "author": "Lengaqu",
+  "description": "A template for NestJS + Prisma Backend API",
+  "author": "Mark Carlton",
   "private": true,
   "license": "UNLICENSED",
   "engines": {
